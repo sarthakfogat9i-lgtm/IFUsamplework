@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFU Portfolio ESG Snapshot — A Framework for Comparable Impact Measurement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── IMPACT FUND DENMARK DESIGN SYSTEM ── */
+:root {
+  --primary-red:     #C4413A;
+  --deep-red:        #A6322E;
+  --charcoal:        #1E1E1C;
+  --off-black:       #111111;
+  --text-primary:    #202020;
+  --text-secondary:  #646464;
+  --warm-grey:       #D9D7D2;
+  --soft-grey:       #ECEAE5;
+  --background:      #FAFAF7;
+  --white:           #FFFFFF;
+  --success:         #2E6F52;
+  --warning:         #C6912C;
+  --risk-red:        #B53E37;
+  --risk-low:        #5B8F6B;
+  --risk-medium:     #D6A84A;
+  --risk-high:       #B84A42;
+  --score-strong:    #2F7D57;
+  --score-partial:   #D6A84A;
+  --score-weak:      #B84A42;
+  --font:            "Inter","IBM Plex Sans","Avenir Next",sans-serif;
+  --max-width:       1200px;
+  --section-gap:     2.5rem;
+  --card-radius:     12px;
+  --card-padding:    1.2rem 1.4rem;
+  --cell-padding:    10px 14px;
+  --line-height:     1.6;
+  --shadow:          0 1px 4px rgba(0,0,0,0.04);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);font-weight:400;font-size:15px;line-height:var(--line-height);color:var(--text-primary);background:var(--background);-webkit-font-smoothing:antialiased;}
+h1{font-size:2rem;font-weight:700;color:var(--off-black);letter-spacing:-0.02em;}
+h2{font-size:1.4rem;font-weight:600;color:var(--charcoal);letter-spacing:-0.01em;}
+h3{font-size:1.1rem;font-weight:600;color:var(--text-primary);}
+h4{font-size:0.9rem;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;}
+p{margin-bottom:0.8rem;}
+p:last-child{margin-bottom:0;}
+
+.page-wrap{max-width:var(--max-width);margin:0 auto;padding:3rem 2rem;}
+.section{margin-bottom:var(--section-gap);}
+.section+.section{border-top:1px solid var(--soft-grey);padding-top:var(--section-gap);}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+
+.card{background:var(--white);border:1px solid var(--warm-grey);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--shadow);}
+.card-muted{background:var(--soft-grey);border:1px solid var(--warm-grey);border-radius:var(--card-radius);padding:var(--card-padding);}
+
+.kpi-card{background:var(--white);border:1px solid var(--warm-grey);border-radius:var(--card-radius);padding:1.4rem;box-shadow:var(--shadow);}
+.kpi-label{font-size:0.75rem;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem;}
+.kpi-value{font-size:2rem;font-weight:700;color:var(--off-black);line-height:1.1;}
+.kpi-sub{font-size:0.8rem;color:var(--text-secondary);margin-top:0.3rem;}
+
+table{width:100%;border-collapse:collapse;font-size:0.9rem;background:var(--white);}
+thead tr{background:var(--charcoal);color:var(--white);}
+thead th{padding:var(--cell-padding);font-weight:600;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;text-align:left;}
+thead th.num{text-align:right;}
+tbody td{padding:var(--cell-padding);border-bottom:1px solid var(--soft-grey);color:var(--text-primary);vertical-align:top;}
+tbody td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:500;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:#F5F4F0;}
+
+.risk-low{background:#EBF4EE;color:var(--risk-low);font-weight:600;}
+.risk-medium{background:#FBF3E3;color:var(--risk-medium);font-weight:600;}
+.risk-high{background:#FAEDED;color:var(--risk-high);font-weight:600;}
+
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.78rem;font-weight:600;white-space:nowrap;}
+.pill-strong{background:#E3F0EA;color:var(--score-strong);}
+.pill-partial{background:#FBF3E3;color:var(--score-partial);}
+.pill-weak{background:#FAEDED;color:var(--score-weak);}
+.pill-na{background:var(--soft-grey);color:var(--text-secondary);}
+
+.highlight-block{border-left:3px solid var(--primary-red);padding:0.8rem 1rem;background:var(--white);border-radius:0 8px 8px 0;margin:1rem 0;box-shadow:var(--shadow);}
+.section-divider{height:2px;background:linear-gradient(to right,var(--primary-red) 60px,var(--soft-grey) 60px);margin-bottom:1.5rem;border:none;}
+.tag-accent{display:inline-block;background:var(--primary-red);color:var(--white);font-size:0.72rem;font-weight:600;padding:2px 9px;border-radius:4px;text-transform:uppercase;letter-spacing:0.05em;}
+
+.report-header{border-bottom:2px solid var(--soft-grey);padding-bottom:2rem;margin-bottom:2.5rem;display:flex;justify-content:space-between;align-items:flex-end;}
+.report-title{font-size:1.9rem;font-weight:700;color:var(--off-black);letter-spacing:-0.02em;line-height:1.2;max-width:640px;}
+.report-meta{font-size:0.8rem;color:var(--text-secondary);text-align:right;line-height:1.8;}
+.report-meta strong{color:var(--text-primary);font-weight:600;}
+
+.nav-bar{background:var(--charcoal);position:sticky;top:0;z-index:100;}
+.nav-inner{max-width:var(--max-width);margin:0 auto;padding:0 2rem;display:flex;align-items:center;gap:0;overflow-x:auto;}
+.nav-link{color:rgba(255,255,255,0.65);text-decoration:none;font-size:0.78rem;font-weight:500;padding:0.8rem 0.9rem;white-space:nowrap;border-bottom:2px solid transparent;transition:color 0.15s;}
+.nav-link:hover{color:var(--white);border-bottom-color:var(--primary-red);}
+.nav-brand{color:var(--white);font-weight:700;font-size:0.85rem;padding:0.8rem 1rem 0.8rem 0;margin-right:1rem;border-right:1px solid rgba(255,255,255,0.15);white-space:nowrap;}
+
+.company-section{background:var(--white);border:1px solid var(--warm-grey);border-radius:var(--card-radius);padding:2rem;margin-bottom:2.5rem;box-shadow:var(--shadow);}
+.company-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--soft-grey);}
+.company-name{font-size:1.6rem;font-weight:700;color:var(--off-black);letter-spacing:-0.02em;}
+.company-meta{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.4rem;align-items:center;}
+.meta-tag{background:var(--soft-grey);color:var(--text-secondary);font-size:0.75rem;font-weight:500;padding:2px 8px;border-radius:4px;}
+.investment-badge{background:var(--charcoal);color:var(--white);font-size:0.8rem;font-weight:600;padding:0.4rem 0.9rem;border-radius:6px;white-space:nowrap;}
+
+.sub-section{margin-top:1.5rem;}
+.sub-section-title{font-size:0.75rem;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.5rem;}
+.sub-section-title::after{content:'';flex:1;height:1px;background:var(--soft-grey);}
+
+.score-bar-wrap{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.6rem;}
+.score-bar-track{flex:1;height:6px;background:var(--soft-grey);border-radius:3px;overflow:hidden;}
+.score-bar-fill{height:100%;border-radius:3px;}
+.score-label{font-size:0.8rem;font-weight:600;min-width:2rem;text-align:right;}
+
+.sdg-row{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;}
+.sdg-badge{display:flex;align-items:center;gap:0.4rem;padding:0.35rem 0.7rem;border-radius:6px;font-size:0.78rem;font-weight:600;color:var(--white);}
+.sdg-square{width:22px;height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:var(--white);flex-shrink:0;}
+
+.issb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;margin-top:0.8rem;}
+.issb-card{background:var(--soft-grey);border-radius:8px;padding:0.8rem;text-align:center;}
+.issb-pillar-name{font-size:0.72rem;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.4rem;}
+
+.esg-heatmap-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;margin-top:0.8rem;}
+.heatmap-cell{border-radius:8px;padding:0.9rem;text-align:center;}
+.heatmap-dim{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.3rem;opacity:0.8;}
+.heatmap-rating{font-size:1rem;font-weight:700;}
+
+.data-score-indicator{display:flex;gap:0.3rem;margin-top:0.4rem;}
+.dot{width:10px;height:10px;border-radius:50%;}
+.dot-filled{background:var(--primary-red);}
+.dot-empty{background:var(--soft-grey);border:1px solid var(--warm-grey);}
+
+.rec-block{background:#FFF9F8;border:1px solid #EFCECE;border-left:3px solid var(--primary-red);border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin-top:0.8rem;}
+
+.disclaimer-block{background:var(--soft-grey);border:1px solid var(--warm-grey);border-radius:8px;padding:1rem 1.2rem;font-size:0.78rem;color:var(--text-secondary);font-weight:300;line-height:1.7;margin-top:1.5rem;}
+
+.tier-items{display:flex;flex-direction:column;gap:0.6rem;margin-bottom:2rem;}
+.tier-row{display:grid;grid-template-columns:120px 1fr;gap:0;}
+.tier-label{padding:0.7rem 0.8rem;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;border-radius:6px 0 0 6px;display:flex;align-items:center;justify-content:center;text-align:center;}
+.tier-immediate{background:#FAEDED;color:var(--risk-high);}
+.tier-12m{background:#FBF3E3;color:var(--risk-medium);}
+.tier-24m{background:#EBF4EE;color:var(--risk-low);}
+.tier-content{padding:0.7rem 1rem;background:var(--white);border:1px solid var(--warm-grey);border-radius:0 6px 6px 0;font-size:0.875rem;}
+
+/* stat inline */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin:0.8rem 0;}
+.stat-box{background:var(--soft-grey);border-radius:8px;padding:0.7rem 0.9rem;}
+.stat-val{font-size:1.2rem;font-weight:700;color:var(--off-black);}
+.stat-lab{font-size:0.72rem;color:var(--text-secondary);font-weight:500;margin-top:0.1rem;}
+
+@media(max-width:768px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+  .issb-grid{grid-template-columns:repeat(2,1fr);}
+  .esg-heatmap-row{grid-template-columns:1fr;}
+  .report-header{flex-direction:column;gap:1rem;}
+  .report-meta{text-align:left;}
+  .company-header{flex-direction:column;gap:1rem;}
+  .tier-row{grid-template-columns:1fr;}
+  .tier-label{border-radius:6px 6px 0 0;}
+  .tier-content{border-radius:0 0 6px 6px;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+}
+
+@media print{
+  .nav-bar{display:none!important;}
+  body{background:white;font-size:13px;}
+  .page-wrap{padding:1.5cm;max-width:100%;}
+  .company-section{page-break-before:always;box-shadow:none;border:1px solid #ccc;}
+  .company-section:first-of-type{page-break-before:auto;}
+  .portfolio-synthesis,.report-infrastructure{page-break-before:always;}
+  table{page-break-inside:avoid;}
+  thead{display:table-header-group;}
+  .kpi-card,.card{box-shadow:none;border:1px solid #ccc;}
+  a{color:inherit;text-decoration:none;}
+  h2,h3{page-break-after:avoid;}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <div class="nav-brand">IFU ESG Snapshot</div>
+    <a class="nav-link" href="#exec">Executive Summary</a>
+    <a class="nav-link" href="#matrix">Portfolio Matrix</a>
+    <a class="nav-link" href="#cleanmax">CleanMax</a>
+    <a class="nav-link" href="#pronuvo">ProNuvo</a>
+    <a class="nav-link" href="#arohan">Arohan</a>
+    <a class="nav-link" href="#aks">AKS Pharmacies</a>
+    <a class="nav-link" href="#synthesis">Synthesis</a>
+    <a class="nav-link" href="#infra">Reporting Infrastructure</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+<!-- ══ REPORT HEADER ══ -->
+<header class="report-header">
+  <div>
+    <div style="margin-bottom:0.5rem;">
+      <span class="tag-accent">Internal Review</span>
+      <span class="tag-accent" style="margin-left:0.4rem;background:var(--charcoal);">Draft — June 2026</span>
+    </div>
+    <div class="report-title">IFU Portfolio ESG Snapshot<br>A Framework for Comparable Impact Measurement</div>
+    <p style="margin-top:0.8rem;color:var(--text-secondary);font-size:0.85rem;max-width:560px;">
+      Structured ESG assessment of four IFU portfolio companies across renewable energy, sustainable protein systems, microfinance, and pharmaceutical retail. Assessment based on available public disclosure, company sustainability reports, and the IFU Annual Report 2024; analyst judgment applied where company-specific data is absent.
+    </p>
+  </div>
+  <div class="report-meta">
+    <strong>Impact Fund Denmark (IFU)</strong><br>
+    Portfolio ESG Analysis<br>
+    Report date: June 2026<br>
+    Assessment scope: 4 portfolio companies<br>
+    <span style="color:var(--primary-red);font-weight:600;">CONFIDENTIAL — INTERNAL USE ONLY</span>
+  </div>
+</header>
+
+
+<!-- ══ EXECUTIVE SUMMARY ══ -->
+<section class="section" id="exec">
+  <hr class="section-divider">
+  <h2>Executive Summary</h2>
+
+  <div class="grid-4" style="margin:1.5rem 0;">
+    <div class="kpi-card">
+      <div class="kpi-label">Portfolio Companies Assessed</div>
+      <div class="kpi-value">4</div>
+      <div class="kpi-sub">CleanMax · ProNuvo · Arohan · AKS Pharmacies</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Disclosed IFU Capital (2 companies)</div>
+      <div class="kpi-value" style="font-size:1.5rem;">DKK 324m</div>
+      <div class="kpi-sub">CleanMax DKK 222.36m + AKS DKK 88.3m + ProNuvo DKK 13.3m</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Avg. Data Availability Score</div>
+      <div class="kpi-value">2.8<span style="font-size:1rem;font-weight:500;color:var(--text-secondary);"> / 5</span></div>
+      <div class="kpi-sub">Range: 2 (ProNuvo) to 4 (CleanMax)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ISSB S2 Readiness — Advanced</div>
+      <div class="kpi-value" style="font-size:1.3rem;">0 / 4</div>
+      <div class="kpi-sub">CleanMax nearest; no company ISSB-advanced</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4 style="margin-bottom:0.7rem;">Portfolio Overview</h4>
+      <p>This snapshot assesses four IFU portfolio companies against a structured ESG framework covering SDG alignment, material ESG risk, ISSB S1/S2 readiness, and data availability. The portfolio spans four geographies — India, Costa Rica, Bangladesh, and India again — and four sectors with materially different ESG risk profiles. Assessment draws on three company sustainability reports (CleanMax FY2025 Annual Report, Arohan ESG Report FY25, ProNuvo sustainability web disclosure), the IFU Annual Report 2024, and sector benchmarks where primary data is absent.</p>
+      <p>The portfolio demonstrates credible impact alignment across all four companies. However, comparable ESG measurement is presently constrained by significant variation in reporting maturity: CleanMax has disclosed a full Scope 1–3 GHG inventory and achieved Scope 1 and 2 carbon neutrality; Arohan has published a second ESG report with structured metrics; ProNuvo's disclosure is limited to a sustainability webpage; and AKS Pharmacies has no identified standalone ESG disclosure.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-bottom:0.7rem;">Key Analytical Findings</h4>
+      <div class="highlight-block">
+        <p style="font-size:0.875rem;"><strong>Disclosure asymmetry is the binding constraint.</strong> CleanMax publishes a 413-page annual report with full GHG data; AKS Pharmacies (DKK 88.3m investment) has no public ESG disclosure. This range is incompatible with a portfolio-level impact aggregation exercise.</p>
+      </div>
+      <div class="highlight-block">
+        <p style="font-size:0.875rem;"><strong>Social risk is the most consistently material dimension.</strong> Rated HIGH for Arohan (responsible lending, client over-indebtedness) and MEDIUM–HIGH for ProNuvo (smallholder-adjacent supply chain). Arohan's GOLD CPP certification from Cerise+SPTF partially mitigates this risk in practice.</p>
+      </div>
+      <div class="highlight-block">
+        <p style="font-size:0.875rem;"><strong>CleanMax is a portfolio ESG leader</strong> — Scope 1 & 2 carbon neutrality achieved FY2025, Scope 3 inventory disclosed, Sustainability Committee constituted. A useful internal benchmark for setting expectations across the remaining portfolio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ PORTFOLIO COMPARISON MATRIX ══ -->
+<section class="section" id="matrix">
+  <hr class="section-divider">
+  <h2>Portfolio Comparison Matrix</h2>
+  <p style="color:var(--text-secondary);font-size:0.875rem;margin-bottom:1.2rem;">All ratings based on analyst assessment from available public disclosure. Risk ratings reflect material ESG exposure, not operational performance.</p>
+
+  <div style="overflow-x:auto;border-radius:var(--card-radius);border:1px solid var(--warm-grey);box-shadow:var(--shadow);">
+    <table>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Sector</th>
+          <th>Geography</th>
+          <th>IFU Investment</th>
+          <th>SDG Score</th>
+          <th>E Risk</th>
+          <th>S Risk</th>
+          <th>G Risk</th>
+          <th>Data Score</th>
+          <th>ISSB Readiness</th>
+          <th>Priority Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CleanMax</strong></td>
+          <td>C&I Renewable Energy</td>
+          <td>India</td>
+          <td class="num">DKK 222.36m</td>
+          <td><strong style="color:var(--score-strong);">4.5 / 5</strong></td>
+          <td class="risk-low">LOW</td>
+          <td class="risk-medium">MEDIUM</td>
+          <td class="risk-medium">MEDIUM</td>
+          <td><strong>4 / 5</strong></td>
+          <td><span class="pill pill-partial">PARTIAL</span></td>
+          <td style="font-size:0.82rem;">Extend Scope 3 verification; establish ISSB S2-aligned climate scenario analysis</td>
+        </tr>
+        <tr>
+          <td><strong>ProNuvo</strong></td>
+          <td>Insect Protein / Circular Food Systems</td>
+          <td>Costa Rica</td>
+          <td class="num">DKK 13.3m</td>
+          <td><strong style="color:var(--score-partial);">3.5 / 5</strong></td>
+          <td class="risk-medium">MEDIUM</td>
+          <td class="risk-medium">MEDIUM</td>
+          <td class="risk-medium">MEDIUM</td>
+          <td><strong>2 / 5</strong></td>
+          <td><span class="pill pill-weak">EARLY</span></td>
+          <td style="font-size:0.82rem;">Develop quantified impact KPI framework; establish LCA-based GHG baseline</td>
+        </tr>
+        <tr>
+          <td><strong>Arohan</strong></td>
+          <td>Microfinance / Financial Inclusion</td>
+          <td>India</td>
+          <td class="num" style="color:var(--text-secondary);">Undisclosed</td>
+          <td><strong style="color:var(--score-partial);">3.5 / 5</strong></td>
+          <td class="risk-low">LOW</td>
+          <td class="risk-high">HIGH</td>
+          <td class="risk-medium">MEDIUM</td>
+          <td><strong>3 / 5</strong></td>
+          <td><span class="pill pill-partial">PARTIAL</span></td>
+          <td style="font-size:0.82rem;">Expand BRSR completion; integrate Scope 3 financed emissions; publish outcome data</td>
+        </tr>
+        <tr>
+          <td><strong>AKS Pharmacies</strong></td>
+          <td>Pharmaceutical Retail / Healthcare</td>
+          <td>Bangladesh</td>
+          <td class="num">DKK 88.3m</td>
+          <td><strong style="color:var(--score-partial);">3.0 / 5</strong></td>
+          <td class="risk-low">LOW</td>
+          <td class="risk-medium">MEDIUM</td>
+          <td class="risk-high">HIGH</td>
+          <td><strong>2 / 5</strong></td>
+          <td><span class="pill pill-weak">EARLY</span></td>
+          <td style="font-size:0.82rem;">Establish governance framework; implement medicine quality audit trail; publish ESG baseline</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="disclaimer-block">
+    <strong>Analytical caveat:</strong> Ratings represent analyst judgment based on available public disclosure as at June 2026. IFU is encouraged to validate against internal portfolio monitoring data and direct investee engagement. CleanMax and Arohan assessments benefit from primary ESG report sources; ProNuvo and AKS assessments rely substantially on sector norms where company-specific disclosure is absent.
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     COMPANY SECTIONS
+══════════════════════════════ -->
+<section class="section" id="companies">
+  <hr class="section-divider">
+  <h2>Company Assessments</h2>
+
+
+  <!-- ══ CLEANMAX ══ -->
+  <div class="company-section" id="cleanmax">
+    <div class="company-header">
+      <div>
+        <div class="company-name">CleanMax</div>
+        <div class="company-meta">
+          <span class="meta-tag">C&I Renewable Energy</span>
+          <span class="meta-tag">India</span>
+          <span class="meta-tag">Solar · Wind · Hybrid</span>
+          <span class="meta-tag">Listed (IPO 2025)</span>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="investment-badge">DKK 222.36m</div>
+        <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:0.3rem;">IFU Disclosed Investment</div>
+      </div>
+    </div>
+
+    <!-- S1: Snapshot -->
+    <div class="sub-section">
+      <div class="sub-section-title">1 — Company Snapshot</div>
+      <div class="grid-2">
+        <div>
+          <p>CleanMax is India's largest pure-play Commercial and Industrial (C&I) renewable energy provider, delivering decarbonisation solutions to corporate clients across solar, wind, hybrid, and carbon credit services. As at July 2025, the company operates 2.54 GW of capacity, has ~2.53 GW contracted, and 5.07 GW under development. CleanMax serves 500+ corporate partners via long-term PPAs, EPC, O&M, and operating leases. The company converted from private limited to public limited status during FY2025 in anticipation of a stock exchange listing. Strategic investors include IFC, Brookfield Asset Management, Warburg Pincus, Toyota Tsusho, Osaka Gas, and Apple as a client-partner. Auditors: Deloitte Haskins &amp; Sells LLP.</p>
+          <p>The core impact thesis is that CleanMax accelerates India's corporate decarbonisation by substituting coal-sourced grid electricity with contracted renewable power for large industrial consumers — generating material, measurable Scope 2 reductions at the client level in one of the world's highest-emission grid contexts (India grid intensity: ~0.71 tCO₂/MWh, CEA 2023).</p>
+        </div>
+        <div>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-val">2.54 GW</div><div class="stat-lab">Operating capacity (Jul 2025)</div></div>
+            <div class="stat-box"><div class="stat-val">~950 GWh</div><div class="stat-lab">Energy generated FY2025</div></div>
+            <div class="stat-box"><div class="stat-val">500+</div><div class="stat-lab">Corporate clients</div></div>
+            <div class="stat-box"><div class="stat-val">34,726 tCO₂e</div><div class="stat-lab">Total Scope 1–3 footprint FY2025</div></div>
+            <div class="stat-box"><div class="stat-val">0 tCO₂e</div><div class="stat-lab">Scope 1 (carbon neutral, FY2025)</div></div>
+            <div class="stat-box"><div class="stat-val">15 yrs</div><div class="stat-lab">Operating since 2010</div></div>
+          </div>
+          <div class="card-muted" style="font-size:0.83rem;margin-top:0.8rem;">
+            <strong>Source note:</strong> Emissions data sourced from CleanMax Annual Report FY2024–25. Total footprint 34,726 tCO₂e comprises Scope 1: 0 tCO₂e (net carbon neutral), Scope 2: 2,032 tCO₂e, Scope 3: 32,694 tCO₂e. Scope 1 & 2 carbon neutrality achieved as at FY2025 milestone. 100% operational waste diverted from landfill.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2: SDG -->
+    <div class="sub-section">
+      <div class="sub-section-title">2 — SDG Alignment Scorecard</div>
+      <div class="grid-2">
+        <div>
+          <div class="score-bar-wrap">
+            <span style="font-size:0.8rem;color:var(--text-secondary);min-width:90px;">Overall Score</span>
+            <div class="score-bar-track"><div class="score-bar-fill" style="width:90%;background:var(--score-strong);"></div></div>
+            <span class="score-label" style="color:var(--score-strong);">4.5</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);">High score reflects direct, measurable alignment with SDG 7 and SDG 13 as core business outputs. Carbon neutrality achievement on Scope 1 & 2 validates SDG 13 claim beyond marketing. SDG 11 and SDG 9 reflect infrastructure and industrial client dimensions.</p>
+          <div class="sdg-row">
+            <div class="sdg-badge" style="background:#FCC30B;color:#111;"><div class="sdg-square" style="background:#D9A600;">7</div>SDG 7 — Clean Energy</div>
+            <div class="sdg-badge" style="background:#3F7E44;color:#fff;"><div class="sdg-square" style="background:#2E6030;">13</div>SDG 13 — Climate Action</div>
+            <div class="sdg-badge" style="background:#FD6925;color:#fff;"><div class="sdg-square" style="background:#D85A1A;">9</div>SDG 9 — Industry &amp; Infrastructure</div>
+            <div class="sdg-badge" style="background:#A21942;color:#fff;"><div class="sdg-square" style="background:#8A1237;">8</div>SDG 8 — Decent Work</div>
+          </div>
+        </div>
+        <div>
+          <table style="font-size:0.83rem;">
+            <thead><tr><th>SDG</th><th>Directness of Alignment</th><th>Materiality</th></tr></thead>
+            <tbody>
+              <tr><td>SDG 7</td><td>Direct — core business delivers clean energy access</td><td class="risk-low">HIGH</td></tr>
+              <tr><td>SDG 13</td><td>Direct — Scope 1+2 carbon neutral; GHG inventory disclosed</td><td class="risk-low">HIGH</td></tr>
+              <tr><td>SDG 9</td><td>Partial — energy infrastructure investment in emerging market</td><td class="risk-medium">MEDIUM</td></tr>
+              <tr><td>SDG 8</td><td>Indirect — renewable sector employment; safety award record</td><td class="risk-medium">MEDIUM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3: ESG Risk -->
+    <div class="sub-section">
+      <div class="sub-section-title">3 — ESG Risk Heatmap</div>
+      <div class="esg-heatmap-row">
+        <div class="heatmap-cell risk-low"><div class="heatmap-dim">Environmental</div><div class="heatmap-rating">LOW</div></div>
+        <div class="heatmap-cell risk-medium"><div class="heatmap-dim">Social</div><div class="heatmap-rating">MEDIUM</div></div>
+        <div class="heatmap-cell risk-medium"><div class="heatmap-dim">Governance</div><div class="heatmap-rating">MEDIUM</div></div>
+      </div>
+      <div class="grid-3" style="margin-top:0.8rem;">
+        <div style="font-size:0.83rem;"><strong>Environmental (LOW):</strong> As a renewable energy operator, CleanMax's direct environmental footprint is structurally low. Company reports Scope 1 at zero with Scope 1 & 2 carbon neutrality achieved FY2025. Residual environmental risks include: land use change at ground-mounted solar and wind sites; biodiversity impact at the Jagalur 300 MW hybrid project (addressed via a dedicated biodiversity park and 'no net loss' policy); solar panel end-of-life disposal (Scope 3 downstream, currently not fully quantified); and water stress at Indian project sites. Water neutrality achieved for over 40% of the solar portfolio per company milestone disclosure.</div>
+        <div style="font-size:0.83rem;"><strong>Social (MEDIUM):</strong> Social risk is moderate and concentrated in construction-phase contractor management, occupational health and safety across distributed project sites (the company holds 'Distinction' from the British Safety Council across four projects), and community engagement at wind and solar farm locations in rural India. A community cookstove initiative in Gadchiroli, Maharashtra (targeting 100,000 stoves and 1.75 million tCO₂e reductions over ten years) reflects proactive social investment. Supply chain labour risk exists in solar panel manufacturing counterparties; no systematic Scope 3 labour audit evidence identified in public disclosure.</div>
+        <div style="font-size:0.83rem;"><strong>Governance (MEDIUM):</strong> CleanMax converted to public limited company during FY2025 in preparation for an IPO, substantially strengthening governance requirements. A Sustainability Committee has been constituted (though noted as non-board in FY2024–25 Annual Report). A Risk Management Committee was constituted in August 2025. Board composition as of report date includes three independent directors and Brookfield/Toyota Tsusho representatives. A Vigil Mechanism (whistleblower policy) is in place. Governance risk remains MEDIUM pending full transition to public company governance standards.</div>
+      </div>
+    </div>
+
+    <!-- S4: Data -->
+    <div class="sub-section">
+      <div class="sub-section-title">4 — Data Availability Score</div>
+      <div class="grid-2">
+        <div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;">
+            <span style="font-size:1.8rem;font-weight:700;color:var(--off-black);">4</span>
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">out of 5</div>
+              <div class="data-score-indicator">
+                <div class="dot dot-filled"></div><div class="dot dot-filled"></div><div class="dot dot-filled"></div><div class="dot dot-filled"></div><div class="dot dot-empty"></div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.83rem;color:var(--text-secondary);">Reporting maturity: <strong>Advanced for emerging market C&I renewable sector.</strong> CleanMax publishes a comprehensive 413-page annual report inclusive of Scope 1–3 GHG inventory, sustainability milestones, and CSR disclosures. BRSR and standalone ESG reporting is at an early stage. The portfolio's highest-quality ESG disclosure source.</p>
+        </div>
+        <div>
+          <table style="font-size:0.82rem;">
+            <thead><tr><th>Available Metrics</th><th>Missing / Not Fully Disclosed</th></tr></thead>
+            <tbody>
+              <tr><td>Scope 1, 2 & 3 GHG emissions (FY2025)</td><td>Scope 3 category-level breakdown</td></tr>
+              <tr><td>Operating capacity (GW) and energy generated (GWh)</td><td>Third-party GHG assurance / verification</td></tr>
+              <tr><td>Carbon neutrality (Scope 1+2) milestone achieved</td><td>ISSB S2 scenario analysis</td></tr>
+              <tr><td>Zero waste-to-landfill commitment (100% diversion)</td><td>Client-level Scope 2 avoided emissions (GRI 305-5)</td></tr>
+              <tr><td>Biodiversity 'no net loss' policy in place</td><td>Diversity metrics at board / senior management level</td></tr>
+              <tr><td>Sustainability Committee constituted</td><td>Formal GRI/SASB index publication</td></tr>
+              <tr><td>British Safety Council Distinction (4 projects)</td><td>Supply chain labour audit results</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5: ISSB -->
+    <div class="sub-section">
+      <div class="sub-section-title">5 — ISSB S1/S2 Readiness</div>
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <span class="pill pill-partial" style="font-size:0.85rem;padding:4px 14px;">PARTIAL</span>
+        <span style="font-size:0.8rem;color:var(--text-secondary);">Portfolio's most advanced company — Scope 1+2 neutrality and GHG inventory completed; climate scenario analysis and formal ISSB alignment absent</span>
+      </div>
+      <div class="issb-grid">
+        <div class="issb-card">
+          <div class="issb-pillar-name">Governance</div>
+          <div style="margin:0.4rem 0;"><span class="pill pill-partial">PARTIAL</span></div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Sustainability Committee constituted; non-board status noted in FY2025 report. Board-level climate oversight not explicitly documented per ISSB S2 requirements.</div>
+        </div>
+        <div class="issb-card">
+          <div class="issb-pillar-name">Strategy</div>
+          <div style="margin:0.4rem 0;"><span class="pill pill-partial">PARTIAL</span></div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Net-zero strategy articulated; voluntary carbon market strategy disclosed. Formal physical and transition risk scenario analysis not evidenced per ISSB S2 requirements.</div>
+        </div>
+        <div class="issb-card">
+          <div class="issb-pillar-name">Risk Management</div>
+          <div style="margin:0.4rem 0;"><span class="pill pill-partial">PARTIAL</span></div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Risk Management Committee constituted August 2025. Integration of climate risk into enterprise risk management framework not explicitly disclosed.</div>
+        </div>
+        <div class="issb-card">
+          <div class="issb-pillar-name">Metrics & Targets</div>
+          <div style="margin:0.4rem 0;"><span class="pill pill-partial">PARTIAL</span></div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Scope 1, 2, 3 GHG inventory disclosed. Net-zero by 2032 Scope 1 target stated. GHG intensity metric and SBTi commitment not identified in available disclosure.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6: Recommendation -->
+    <div class="sub-section">
+      <div class="sub-section-title">6 — ESG Improvement Recommendation</div>
+      <div class="rec-block">
+        <h4 style="margin-bottom:0.5rem;color:var(--primary-red);">Priority Action: ISSB S2 Climate Scenario Analysis &amp; GRI 305-5 Client Impact Disclosure</h4>
+        <p style="font-size:0.875rem;">CleanMax has already achieved the most technically demanding element of ESG disclosure — a verified Scope 1–3 GHG inventory with Scope 1 and 2 carbon neutrality. The next substantive step toward ISSB S2 alignment is the development of a formal climate scenario analysis incorporating both physical risk (extreme weather, water stress at Indian project sites) and transition risk (policy trajectory, carbon pricing, grid mix evolution). IFU should support CleanMax in commissioning this analysis as part of the IPO readiness programme, where institutional investors will expect TCFD/ISSB-consistent disclosure. Equally, CleanMax is uniquely positioned to quantify and publish GRI 305-5 (avoided emissions from clean energy delivered to clients) — this metric would transform its ESG narrative from operational compliance to verified climate impact, materially strengthening IFU's portfolio impact reporting to LPs.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ PRONUVO ══ -->
+  <div class="company-section page-break-before" id="pronuvo">
+    <div class="company-header">
+      <div>
+        <div class="company-name">ProNuvo</div>
+        <div class="company-meta">
+          <span class="meta-tag">Insect Protein</span>
+          <span class="meta-tag">Circular Food Systems</span>
+          <span class="meta-tag">Costa Rica</span>
+          <span class="meta-tag">Black Soldier Fly Larvae</span>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="investment-badge">DKK 13.3m</div>
+        <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:0.3rem;">IFU — Danish PDP Fund, 2024</div>
+      </div>
+    </div>
+
+    <div class="disclaimer-block" style="margin-bottom:1.2rem;">
+      <strong>Data limitation notice:</strong> ProNuvo's public ESG disclosure is limited to a sustainability page on the company website. This assessment draws on that disclosure alongside IFU Annual Report 2024 and sector benchmarks for insect protein / circular agribusiness operations. All ratings are indicative. The phrase "based on limited public disclosure" applies throughout this section.
+    </div>
+
+    <!-- S1 -->
+    <div class="sub-section">
+      <div class="sub-section-title">1 — Company Snapshot</div>
+      <div class="grid-2">
+        <div>
+          <p>ProNuvo is a Costa Rica-based insect protein company producing black soldier fly (BSF) larvae as a sustainable alternative to conventional protein sources — primarily soy and fishmeal — used in animal feed. The company is located in the Limón province of Costa Rica, approximately 70 kilometres from San José, in a region characterised by agricultural activity along the Atlantic coast but historically limited formal economic development relative to Costa Rica's Central Valley. ProNuvo's production process upcycles pre-consumer fruit waste that would otherwise enter landfills, converting organic waste into insect protein (larvae) and frass (a natural soil amendment), thereby operating as a circular economy node within local agricultural supply chains.</p>
+          <p>The core impact thesis is that ProNuvo simultaneously reduces food system emissions — via methane avoidance from organic waste, reduced pressure on land-intensive soy farming, and reduced overfishing of marine ecosystems — while generating formal employment in an underserved Costa Rican province, creating a development finance case with both environmental and social additionality in a middle-income country context.</p>
+        </div>
+        <div class="card-muted" style="font-size:0.875rem;">
+          <p><strong>Sector context:</strong> Insect protein production is significantly less resource-intensive than conventional protein sources — requiring substantially less land, water, and energy per kg of protein produced than soy or fishmeal. BSF larvae can be produced with a net positive impact on waste management: each tonne of untreated organic waste can generate between 0.25–1 tonne of methane without intervention.</p>
+          <p style="margin-top:0.6rem;"><strong>IFU context:</strong> DKK 13.3m investment made through the IFU Danish PDP Fund in 2024. Classified under IFU's Sustainable Food Systems investment strategy. Small ticket size consistent with seed/early-growth stage investment in an innovative alternative protein model.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="sub-section">
+      <div class="sub-section-title">2 — SDG Alignment Scorecard</div>
+      <div class="grid-2">
+        <div>
+          <div class="score-bar-wrap">
+            <span style="font-size:0.8rem;color:var(--text-secondary);min-width:90px;">Overall Score</span>
+            <div class="score-bar-track"><div class="score-bar-fill" style="width:70%;background:var(--score-partial);"></div></div>
+            <span class="score-label" style="color:var(--score-partial);">3.5</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);">Strong circular economy alignment on SDGs 12, 14, 15 based on the business model's structural design. SDG 8 alignment reflects Limón province employment creation in an underserved region. Score constrained by absence of quantified outcome data.</p>
+          <div class="sdg-row">
+            <div class="sdg-badge" style="background:#BF8B2E;color:#fff;"><div class="sdg-square" style="background:#9A6E1E;">12</div>SDG 12 — Responsible Consumption</div>
+            <div class="sdg-badge" style="background:#007DBC;color:#fff;"><div class="sdg-square" style="background:#005F8E;">14</div>SDG 14 — Life Below Water</div>
+            <div class="sdg-badge" style="background:#56C02B;color:#fff;"><div class="sdg-square" style="background:#3A9A15;">15</div>SDG 15 — Life on Land</div>
+            <div class="sdg-badge" style="background:#A21942;color:#fff;"><div class="sdg-square" style="background:#8A1237;">8</div>SDG 8 — Decent Work</div>
+          </div>
+        </div>
+        <div>
+          <table style="font-size:0.83rem;">
+            <thead><tr><th>SDG</th><th>Directness of Alignment</th><th>Materiality</th></tr></thead>
+            <tbody>
+              <tr><td>SDG 12</td><td>Direct — waste upcycling eliminates landfill methane</td><td class="risk-low">HIGH</td></tr>
+              <tr><td>SDG 14</td><td>Direct — reduces fishmeal demand, alleviates overfishing pressure</td><td class="risk-low">HIGH</td></tr>
+              <tr><td>SDG 15</td><td>Direct — reduces soy demand, indirect deforestation benefit</td><td class="risk-medium">MEDIUM</td></tr>
+              <tr><td>SDG 8</td><td>Direct — sustainable employment in Limón, underserved region</td><td class="risk-medium">MEDIUM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="sub-section">
+      <div class="sub-section-title">3 — ESG Risk Heatmap</div>
+      <div class="esg-heatmap-row">
+        <div class="heatmap-cell risk-medium"><div class="heatmap-dim">Environmental</div><div class="heatmap-rating">MEDIUM</div></div>
+        <div class="heatmap-cell risk-medium"><div class="heatmap-dim">Social</div><div class="heatmap-rating">MEDIUM</div></div>
+        <div class="heatmap-cell risk-medium"><div class="heatmap-dim">Governance</div><div class="heatmap-rating">MEDIUM</div></div>
+      </div>
+      <div class="grid-3" style="margin-top:0.8rem;">
+        <div style="font-size:0.83rem;"><strong>Environmental (MEDIUM):</strong> The BSF production model is structurally low-impact relative to conventional protein sources. Residual environmental risks include energy consumption in controlled-environment larvae production (temperature and humidity management), ammonia emissions from larval waste processing, and odour management at production sites adjacent to communities. A full lifecycle assessment (LCA) comparing ProNuvo's GHG footprint per kg protein to fishmeal and soy has not been identified in public disclosure — this metric is essential to substantiate the company's climate claims and should be a near-term IFU portfolio support priority.</div>
+        <div style="font-size:0.83rem;"><strong>Social (MEDIUM):</strong> Social risk is assessed MEDIUM, principally reflecting the early-stage, growth-oriented operating environment in Costa Rica rather than high structural social risk. Key dimensions include: labour conditions and fair wage practices in Limón province agricultural employment (positive if conditions are above market rates, which appears to be the intent); occupational health and safety in insect production environments (bio-containment, hygiene protocols); and worker protection given the largely informal employment background of the local labour pool. On the positive side, the company's stated mission of economic development for the Limón region creates a community-oriented social mandate.</div>
+        <div style="font-size:0.83rem;"><strong>Governance (MEDIUM):</strong> ProNuvo appears to operate as an early-stage company under standard Costa Rican corporate law. No governance documentation is publicly available. As a small DFI investee (DKK 13.3m), full institutional governance infrastructure would not be expected at this stage; however, board composition, conflict of interest policies, and financial controls are unverifiable from available disclosure. Assessment based on sector norms for comparable early-stage alternative protein companies backed by DFI capital. IFU's investment agreement should contain minimum governance covenants proportionate to the scale of investment.</div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="sub-section">
+      <div class="sub-section-title">4 — Data Availability Score</div>
+      <div class="grid-2">
+        <div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;">
+            <span style="font-size:1.8rem;font-weight:700;color:var(--off-black);">2</span>
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">out of 5</div>
+              <div class="data-score-indicator">
+                <div class="dot dot-filled"></div><div class="dot dot-filled"></div><div class="dot dot-empty"></div><div class="dot dot-empty"></div><div class="dot dot-empty"></div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.83rem;color:var(--text-secondary);">Reporting maturity: <strong>Early-stage.</strong> ProNuvo's public sustainability disclosure consists of a company website sustainability page referencing SDG alignment, impact claims (25% of deforestation from soy; 30% of fish stocks overfished), and community employment narrative. No quantified impact KPIs, GHG data, or structured ESG disclosure identified. Score reflects early-stage company context; maturation expected with investment lifecycle.</p>
+        </div>
+        <div>
+          <table style="font-size:0.82rem;">
+            <thead><tr><th>Available Metrics / Information</th><th>Missing / Not Disclosed</th></tr></thead>
+            <tbody>
+              <tr><td>Business model and circular economy logic</td><td>Tonnes of waste upcycled per year</td></tr>
+              <tr><td>SDG alignment narrative</td><td>Larvae / protein output volume</td></tr>
+              <tr><td>Geographic presence (Limón, Costa Rica)</td><td>GHG emissions (Scope 1, 2, 3 / LCA)</td></tr>
+              <tr><td>Sector impact claims (soy, fishmeal)</td><td>Employee headcount and compensation data</td></tr>
+              <tr><td>IFU investment disclosure (DKK 13.3m)</td><td>Governance structure and board composition</td></tr>
+              <tr><td>—</td><td>Revenue, financial performance</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="sub-section">
+      <div class="sub-section-title">5 — ISSB S1/S2 Readiness</div>
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <span class="pill pill-weak" style="font-size:0.85rem;padding:4px 14px;">EARLY</span>
+        <span style="font-size:0.8rem;color:var(--text-secondary);">No public evidence of structured climate or sustainability-related financial disclosure. Early-stage company context partially mitigates this assessment.</span>
+      </div>
+      <div class="issb-grid">
+        <div class="issb-card"><div class="issb-pillar-name">Governance</div><div style="margin:0.4rem 0;"><span class="pill pill-weak">EARLY</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">No public evidence of sustainability governance structures. No public evidence identified.</div></div>
+        <div class="issb-card"><div class="issb-pillar-name">Strategy</div><div style="margin:0.4rem 0;"><span class="pill pill-weak">EARLY</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">Sustainability narrative present; no formal climate risk or opportunity analysis consistent with ISSB S2. No public evidence identified.</div></div>
+        <div class="issb-card"><div class="issb-pillar-name">Risk Management</div><div style="margin:0.4rem 0;"><span class="pill pill-weak">EARLY</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">No public evidence of ESG or climate risk management processes. No public evidence identified.</div></div>
+        <div class="issb-card"><div class="issb-pillar-name">Metrics & Targets</div><div style="margin:0.4rem 0;"><span class="pill pill-weak">EARLY</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">No GHG metrics, impact KPIs, or sustainability targets identified in public disclosure.</div></div>
+      </div>
+    </div>
+
+    <!-- S6 -->
+    <div class="sub-section">
+      <div class="sub-section-title">6 — ESG Improvement Recommendation</div>
+      <div class="rec-block">
+        <h4 style="margin-bottom:0.5rem;color:var(--primary-red);">Priority Action: Lifecycle Assessment (LCA) &amp; Quantified Impact KPI Framework</h4>
+        <p style="font-size:0.875rem;">ProNuvo's impact thesis — methane avoidance, fishmeal displacement, deforestation reduction — is structurally compelling but currently unquantified. IFU should support ProNuvo in commissioning an ISO 14044-compliant lifecycle assessment (LCA) comparing the GHG intensity of BSF larvae protein to the benchmark equivalents (soy, fishmeal), generating a credible carbon avoidance claim per tonne of protein produced. This metric would form the foundation of a quantified ESG disclosure aligned to the ISSB S2 Metrics pillar and support IFU's portfolio-level impact reporting. Simultaneously, IFU should assist ProNuvo in establishing a minimum viable annual impact report capturing: waste upcycled (tonnes), protein produced (tonnes), employees (FTE), and GHG avoided vs. conventional alternatives. Proportionality applies — at DKK 13.3m, an institutional-grade ESG framework is not warranted at this stage, but a credible measurement baseline is.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ AROHAN ══ -->
+  <div class="company-section page-break-before" id="arohan">
+    <div class="company-header">
+      <div>
+        <div class="company-name">Arohan Financial Services</div>
+        <div class="company-meta">
+          <span class="meta-tag">NBFC-MFI</span>
+          <span class="meta-tag">Financial Inclusion</span>
+          <span class="meta-tag">India — Eastern & NE States</span>
+          <span class="meta-tag">Aavishkaar Group</span>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="investment-badge" style="background:var(--text-secondary);">Undisclosed</div>
+        <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:0.3rem;">IFU Investment Amount</div>
+      </div>
+    </div>
+
+    <!-- S1 -->
+    <div class="sub-section">
+      <div class="sub-section-title">1 — Company Snapshot</div>
+      <div class="grid-2">
+        <div>
+          <p>Arohan Financial Services is a leading Non-Banking Financial Company–Microfinance Institution (NBFC-MFI) regulated by the Reserve Bank of India, headquartered in Kolkata and part of the Aavishkaar Group (consolidated asset base exceeding USD 1 billion). Arohan delivers group-lending microfinance products — principally income-generating loans — to low-income women in rural and semi-urban areas across 18 states with concentrated presence in India's most financially excluded Eastern and North-Eastern geographies: West Bengal, Bihar, Jharkhand, Odisha, and Assam. As at 31 March 2025, Arohan operates 1,102 branches across 323 districts, 64% in rural areas. Long-term credit rating: ICRA 'A Stable'.</p>
+          <p>The core impact thesis is that Arohan extends formal financial access to women in structurally excluded geographies, enabling productive economic activity and SDG 1 and SDG 5 outcomes within a commercially sustainable institution operating under RBI regulatory oversight and the MFIN Code of Conduct.</p>
+        </div>
+        <div>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-val">21.39 lakh</div><div class="stat-lab">Active customers (2.139M, FY25)</div></div>
+            <div class="stat-box"><div class="stat-val">99%</div><div class="stat-lab">Women borrowers</div></div>
+            <div class="stat-box"><div class="stat-val">10,252</div><div class="stat-lab">Employees (FY25)</div></div>
+            <div class="stat-box"><div class="stat-val">55.44 tCO₂e</div><div class="stat-lab">Scope 2 — HQ only (FY25)</div></div>
+            <div class="stat-box"><div class="stat-val">GOLD</div><div class="stat-lab">Cerise+SPTF CPP certification (99.1%)</div></div>
+            <div class="stat-box"><div class="stat-val">22.47%</div><div class="stat-lab">First-time borrowers (FY25)</div></div>
+          </div>
+          <div class="card-muted" style="font-size:0.83rem;margin-top:0.8rem;">
+            <strong>Source note:</strong> Data sourced from Arohan ESG Report FY2024–25 (second annual sustainability report). Scope 2 figure covers Head Office and Central Hub only — full branch network emissions not yet measured. 77,885 clean energy products distributed to customers. ISO/IEC 27001:2013 certified for information security management.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="sub-section">
+      <div class="sub-section-title">2 — SDG Alignment Scorecard</div>
+      <div class="grid-2">
+        <div>
+          <div class="score-bar-wrap">
+            <span style="font-size:0.8rem;color:var(--text-secondary);min-width:90px;">Overall Score</span>
+            <div class="score-bar-track"><div class="score-bar-fill" style="width:70%;background:var(--score-partial);"></div></div>
+            <span class="score-label" style="color:var(--score-partial);">3.5</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);">Strong alignment on SDG 1 and SDG 10 given geographic concentration in India's most excluded states. SDG 5 alignment partially constrained — women borrower percentage (99%) is strong, but outcome data on women's economic empowerment remains limited. Score elevated by verified GOLD CPP certification.</p>
+          <div class="sdg-row">
+            <div class="sdg-badge" style="background:#E5243B;color:#fff;"><div class="sdg-square" style="background:#C01A2A;">1</div>SDG 1 — No Poverty</div>
+            <div class="sdg-badge" style="background:#DD1367;color:#fff;"><div class="sdg-square" style="background:#B50A52;">10</div>SDG 10 — Reduced Inequalities</div>
+            <div class="sdg-badge" style="background:#FF3A21;color:#fff;"><div class="sdg-square" style="background:#D02515;">5</div>SDG 5 — Gender Equality</div>
+            <div class="sdg-badge" style="background:#26BDE2;color:#fff;"><div class="sdg-square" style="background:#1899B5;">17</div>SDG 17 — Partnerships</div>
+          </div>
+        </div>
+        <div>
+          <table style="font-size:0.83rem;">
+            <thead><tr><th>SDG</th><th>Directness of Alignment</th><th>Materiality</th></tr></thead>
+            <tbody>
+              <tr><td>SDG 1</td><td>Direct — credit to below-income-threshold households in excluded states</td><td class="risk-low">HIGH</td></tr>
+              <tr><td>SDG 10</td><td>Direct — financial inclusion in geographically excluded regions</td><td class="risk-low">HIGH</td></tr>
+              <tr><td>SDG 5</td><td>Direct — 99% women borrowers; 17% women in leadership</td><td class="risk-medium">MEDIUM</td></tr>
+              <tr><td>SDG 17</td><td>Indirect — DFI partnership; Aavishkaar Group co-investment model</td><td class="risk-medium">MEDIUM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="sub-section">
+      <div class="sub-section-title">3 — ESG Risk Heatmap</div>
+      <div class="esg-heatmap-row">
+        <div class="heatmap-cell risk-low"><div class="heatmap-dim">Environmental</div><div class="heatmap-rating">LOW</div></div>
+        <div class="heatmap-cell risk-high"><div class="heatmap-dim">Social</div><div class="heatmap-rating">HIGH</div></div>
+        <div class="heatmap-cell risk-medium"><div class="heatmap-dim">Governance</div><div class="heatmap-rating">MEDIUM</div></div>
+      </div>
+      <div class="grid-3" style="margin-top:0.8rem;">
+        <div style="font-size:0.83rem;"><strong>Environmental (LOW):</strong> As a financial intermediary, Arohan's direct environmental footprint is structurally low. Scope 2 emissions at HQ and Central Hub: 55.44 tCO₂e/year (FY25), down from 47.0 tCO₂e in FY24 (increase attributed to operational expansion). Electricity consumption at HQ: 76,258 kWh. Arohan has initiated efforts to quantify Scope 1 and Scope 2 across the full branch network and aspires to extend to Scope 3; however, branch-level emissions remain unmeasured. Indirect environmental exposure exists via financed agricultural portfolio (climate physical risk). Digital transformation achieving ~90% paper reduction in core processes materially reduces indirect environmental footprint.</div>
+        <div style="font-size:0.83rem;"><strong>Social (HIGH):</strong> Social risk is assessed HIGH — the most material ESG dimension for any NBFC-MFI. The 2010 Andhra Pradesh microfinance crisis remains the sector's canonical risk event. Key material risks include: over-indebtedness risk in a market showing elevated delinquency (sector PAR up March 2024–2025); collection practice conduct; loan officer incentive alignment with borrower welfare; and concentration risk in financially vulnerable women borrowers. Mitigant: Arohan holds a GOLD Standard Certification from Cerise+SPTF with a 99.1% compliance score on Client Protection Principles — the sector's most rigorous third-party client protection standard. Regulatory pause in October 2024 (revoked January 2025) noted. Attrition 38.2% vs. sector average 61.7%.</div>
+        <div style="font-size:0.83rem;"><strong>Governance (MEDIUM):</strong> Arohan operates under RBI NBFC-MFI regulatory framework, providing a mandatory governance baseline. RBI-required board and audit committee structures are in place. MFIN Code of Conduct adherence maintained, including a self-imposed margin cap on microfinance pricing. ESG governance has been initiated with a second-year ESG report published and BRSR preparation underway. Board diversity is noted at 12.97% women employees (17% in leadership) but board-level gender composition is not separately disclosed. Risk management framework in place. ICRA 'A Stable' rating provides third-party financial governance validation.</div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="sub-section">
+      <div class="sub-section-title">4 — Data Availability Score</div>
+      <div class="grid-2">
+        <div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;">
+            <span style="font-size:1.8rem;font-weight:700;color:var(--off-black);">3</span>
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">out of 5</div>
+              <div class="data-score-indicator">
+                <div class="dot dot-filled"></div><div class="dot dot-filled"></div><div class="dot dot-filled"></div><div class="dot dot-empty"></div><div class="dot dot-empty"></div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.83rem;color:var(--text-secondary);">Reporting maturity: <strong>Intermediate — improving.</strong> Arohan published its second annual ESG report for FY25, demonstrating progressive disclosure. GHG data available for HQ only. Social metrics are operational rather than outcome-oriented. BRSR preparation initiated. Framework alignment (ISSB, GRI) not yet established.</p>
+        </div>
+        <div>
+          <table style="font-size:0.82rem;">
+            <thead><tr><th>Available Metrics</th><th>Missing / Not Fully Disclosed</th></tr></thead>
+            <tbody>
+              <tr><td>Active borrower count (21.39 lakh)</td><td>Scope 1 & 2 — full branch network</td></tr>
+              <tr><td>Scope 2 emissions (HQ only): 55.44 tCO₂e</td><td>Scope 3 (financed emissions)</td></tr>
+              <tr><td>Employee count (10,252) and gender split (12.97%)</td><td>Borrower income / welfare outcome data</td></tr>
+              <tr><td>Attrition rate (38.2%) vs. sector (61.7%)</td><td>Over-indebtedness monitoring metrics</td></tr>
+              <tr><td>GOLD CPP certification (Cerise+SPTF 99.1%)</td><td>Portfolio at risk (PAR 30) — limited disclosure</td></tr>
+              <tr><td>CSR expenditure: Rs. 3,83,90,438</td><td>GRI or ISSB framework index</td></tr>
+              <tr><td>Customer retention rate: 73.12%</td><td>Board-level gender composition</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="sub-section">
+      <div class="sub-section-title">5 — ISSB S1/S2 Readiness</div>
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <span class="pill pill-partial" style="font-size:0.85rem;padding:4px 14px;">PARTIAL</span>
+        <span style="font-size:0.8rem;color:var(--text-secondary);">RBI regulatory governance provides partial ISSB S1 foundation; climate disclosure and scenario analysis absent; social metrics outpace environmental metrics in maturity</span>
+      </div>
+      <div class="issb-grid">
+        <div class="issb-card"><div class="issb-pillar-name">Governance</div><div style="margin:0.4rem 0;"><span class="pill pill-partial">PARTIAL</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">RBI-mandated governance in place (board, audit committee). No evidence of board-level sustainability or climate oversight committee. BRSR preparation underway.</div></div>
+        <div class="issb-card"><div class="issb-pillar-name">Strategy</div><div style="margin:0.4rem 0;"><span class="pill pill-weak">EARLY</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">Sustainability as mission-alignment communicated; no formal climate risk/opportunity analysis or scenario analysis consistent with ISSB S2. No public evidence identified.</div></div>
+        <div class="issb-card"><div class="issb-pillar-name">Risk Management</div><div style="margin:0.4rem 0;"><span class="pill pill-partial">PARTIAL</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">RBI-regulated credit risk framework in place. ESG risk materiality assessment initiated (FY25 report). Climate risk integration into credit underwriting not evidenced.</div></div>
+        <div class="issb-card"><div class="issb-pillar-name">Metrics & Targets</div><div style="margin:0.4rem 0;"><span class="pill pill-partial">PARTIAL</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">Operational metrics disclosed; HQ Scope 2 GHG data available. No GHG targets, climate metrics, or sustainability targets published.</div></div>
+      </div>
+    </div>
+
+    <!-- S6 -->
+    <div class="sub-section">
+      <div class="sub-section-title">6 — ESG Improvement Recommendation</div>
+      <div class="rec-block">
+        <h4 style="margin-bottom:0.5rem;color:var(--primary-red);">Priority Action: BRSR Completion &amp; Borrower Outcome KPI Publication</h4>
+        <p style="font-size:0.875rem;">Arohan is on the right disclosure trajectory — a second ESG report has been published and BRSR preparation is underway. IFU's most valuable portfolio support action at this stage is to assist Arohan in completing the BRSR disclosure and supplementing it with a structured borrower outcome KPI framework that captures what the CPP score alone cannot: actual income change among active borrowers, household financial resilience metrics, and first-time credit access rates beyond the initial loan cohort. This shift from operational to outcomes-oriented reporting would materially strengthen Arohan's SDG 1 and SDG 5 evidence base and align with the ISSB S1 requirement to disclose metrics relevant to material sustainability topics. IFU should also engage Arohan on expanding its GHG measurement from HQ-only to full branch network Scope 1 and 2 — a manageable data exercise given the standardised branch infrastructure — thereby establishing a credible emissions baseline for future reduction target-setting.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ AKS PHARMACIES ══ -->
+  <div class="company-section page-break-before" id="aks">
+    <div class="company-header">
+      <div>
+        <div class="company-name">AKS Khan Pharmaceuticals (AKPL)</div>
+        <div class="company-meta">
+          <span class="meta-tag">Pharmaceutical Retail</span>
+          <span class="meta-tag">Diagnostics</span>
+          <span class="meta-tag">Bangladesh</span>
+          <span class="meta-tag">IFU 2024 Investment</span>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="investment-badge">DKK 88.3m</div>
+        <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:0.3rem;">IFU — 2024 Investment</div>
+      </div>
+    </div>
+
+    <div class="disclaimer-block" style="margin-bottom:1.2rem;">
+      <strong>Data limitation notice:</strong> No standalone ESG or sustainability report has been identified for AKS Khan Pharmaceuticals. This assessment draws on the IFU Annual Report 2024 investment case disclosure, available company communications, and sector norms for pharmaceutical retail in South Asia. All assessments are indicative and explicitly reflect limited public disclosure.
+    </div>
+
+    <!-- S1 -->
+    <div class="sub-section">
+      <div class="sub-section-title">1 — Company Snapshot</div>
+      <div class="grid-2">
+        <div>
+          <p>AKS Khan Pharmaceuticals (AKPL) is a leading chain pharmacy operator in Bangladesh, focused on improving access to world-class healthcare across the country, including through expansion beyond the capital Dhaka to underserved patient populations. IFU's DKK 88.3m investment, made in 2024, is intended to support the company in expanding its ecosystem of pharmacies and diagnostics, rolling out innovative services including home X-ray and ultrasound for vulnerable and elderly patients, and implementing programmes on clinical quality and patient services. Per IFU's published investment case, the company targets reaching 8 million patients annually within five years, with 50 new pharmacy outlets and 30 new diagnostic centres.</p>
+          <p>The core impact thesis is that AKPL improves healthcare outcomes in Bangladesh — where access to quality medicines and diagnostics outside major urban centres is structurally limited — by extending regulated pharmaceutical retail infrastructure into underserved areas, directly addressing SDG 3 (Good Health and Well-Being) in a country where informal medicine distribution and counterfeit drug circulation present material patient safety risks.</p>
+        </div>
+        <div>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-val">8M</div><div class="stat-lab">Patients target/year (5-yr)</div></div>
+            <div class="stat-box"><div class="stat-val">50</div><div class="stat-lab">New pharmacy outlets planned</div></div>
+            <div class="stat-box"><div class="stat-val">30</div><div class="stat-lab">New diagnostic centres planned</div></div>
+          </div>
+          <div class="card-muted" style="font-size:0.875rem;margin-top:0.8rem;">
+            <p><strong>Sector context:</strong> Bangladesh pharmaceutical retail operates in a heavily regulated environment (Directorate General of Drug Administration). Key ESG concerns sector-wide include: counterfeit and substandard medicine circulation (WHO estimates up to 10% of medicines in low-income countries are falsified); cold chain integrity; and multi-layer regulatory compliance across distribution.</p>
+            <p style="margin-top:0.6rem;"><strong>IFU note:</strong> Investment classified under Healthcare sector; one of three 2024 healthcare investments totalling DKK 286m. AKS Pharmacies represents IFU's largest single healthcare investment in 2024.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="sub-section">
+      <div class="sub-section-title">2 — SDG Alignment Scorecard</div>
+      <div class="grid-2">
+        <div>
+          <div class="score-bar-wrap">
+            <span style="font-size:0.8rem;color:var(--text-secondary);min-width:90px;">Overall Score</span>
+            <div class="score-bar-track"><div class="score-bar-fill" style="width:60%;background:var(--score-partial);"></div></div>
+            <span class="score-label" style="color:var(--score-partial);">3.0</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);">Strong SDG 3 alignment by sector definition; constrained by limited outcome data and early stage of expansion. Access and affordability claims cannot be fully verified without company-specific data. Score reflects IFU investment case as primary source.</p>
+          <div class="sdg-row">
+            <div class="sdg-badge" style="background:#4C9F38;color:#fff;"><div class="sdg-square" style="background:#357A25;">3</div>SDG 3 — Good Health</div>
+            <div class="sdg-badge" style="background:#DD1367;color:#fff;"><div class="sdg-square" style="background:#B50A52;">10</div>SDG 10 — Reduced Inequalities</div>
+            <div class="sdg-badge" style="background:#A21942;color:#fff;"><div class="sdg-square" style="background:#8A1237;">8</div>SDG 8 — Decent Work</div>
+          </div>
+        </div>
+        <div>
+          <table style="font-size:0.83rem;">
+            <thead><tr><th>SDG</th><th>Directness of Alignment</th><th>Materiality</th></tr></thead>
+            <tbody>
+              <tr><td>SDG 3</td><td>Direct — essential medicine access; diagnostics for underserved</td><td class="risk-low">HIGH</td></tr>
+              <tr><td>SDG 10</td><td>Direct — expansion beyond Dhaka to underserved populations</td><td class="risk-medium">MEDIUM</td></tr>
+              <tr><td>SDG 8</td><td>Indirect — formal healthcare employment in Bangladesh</td><td class="risk-medium">MEDIUM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="sub-section">
+      <div class="sub-section-title">3 — ESG Risk Heatmap</div>
+      <div class="esg-heatmap-row">
+        <div class="heatmap-cell risk-low"><div class="heatmap-dim">Environmental</div><div class="heatmap-rating">LOW</div></div>
+        <div class="heatmap-cell risk-medium"><div class="heatmap-dim">Social</div><div class="heatmap-rating">MEDIUM</div></div>
+        <div class="heatmap-cell risk-high"><div class="heatmap-dim">Governance</div><div class="heatmap-rating">HIGH</div></div>
+      </div>
+      <div class="grid-3" style="margin-top:0.8rem;">
+        <div style="font-size:0.83rem;"><strong>Environmental (LOW):</strong> As a pharmaceutical retail and diagnostics chain, AKPL's direct environmental footprint is structurally low. Primary environmental risks include pharmaceutical waste disposal (controlled waste management obligations under Bangladesh Environmental Conservation Act), diagnostic waste management (sharps, reagents), cold chain energy consumption and refrigerant use (potential F-gas emissions), and packaging waste. Supply chain Scope 3 emissions from pharmaceutical manufacturing upstream are indirectly material but characteristic of the distribution model rather than unique to AKPL. Environmental risk is LOW at the institutional operational level.</div>
+        <div style="font-size:0.83rem;"><strong>Social (MEDIUM):</strong> Social risk is assessed MEDIUM, balanced between positive patient protection intent and operational delivery risk. Key material dimensions: medicine affordability for the lowest-income patient segments (not disclosed); patient safety exposure in the event of supply chain or dispensing failures; pharmacist qualification and dispensing standards across a rapidly expanding network; and staff welfare and working conditions in a high-turnover retail context. AKPL's market entry proposition — providing quality-assured medicines versus the informal sector — is inherently protective of patient safety. The 8 million patient target implies substantive scale; monitoring patient safety KPIs during the expansion phase is material.</div>
+        <div style="font-size:0.83rem;"><strong>Governance (HIGH):</strong> Governance risk is assessed HIGH, driven by: multi-site pharmaceutical regulatory compliance across a rapidly expanding Bangladesh network (DGDA licensing requirements at each outlet); anti-bribery and corruption exposure in pharmaceutical procurement and regulatory interface; supply chain integrity and counterfeit drug prevention at scale; and the governance complexity of operating a capital-intensive expansion programme funded by DFI capital. No governance documentation is publicly available. No evidence of an anti-bribery and corruption (ABAC) policy, third-party compliance audit, or board-level compliance oversight. This gap is disproportionate given a DKK 88.3m investment commitment.</div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="sub-section">
+      <div class="sub-section-title">4 — Data Availability Score</div>
+      <div class="grid-2">
+        <div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;">
+            <span style="font-size:1.8rem;font-weight:700;color:var(--off-black);">2</span>
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">out of 5</div>
+              <div class="data-score-indicator">
+                <div class="dot dot-filled"></div><div class="dot dot-filled"></div><div class="dot dot-empty"></div><div class="dot dot-empty"></div><div class="dot dot-empty"></div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.83rem;color:var(--text-secondary);">Reporting maturity: <strong>Early-stage — no public ESG disclosure identified.</strong> IFU's 2024 Annual Report investment case is the primary public source for this assessment. No standalone ESG report, annual report, or sustainability disclosure identified. A 2024 investment with DKK 88.3m committed warrants an immediate minimum ESG reporting baseline.</p>
+        </div>
+        <div>
+          <table style="font-size:0.82rem;">
+            <thead><tr><th>Available Information</th><th>Missing / Not Disclosed</th></tr></thead>
+            <tbody>
+              <tr><td>Investment case narrative (IFU AR 2024)</td><td>Medicine quality / counterfeit audit metrics</td></tr>
+              <tr><td>IFU investment amount (DKK 88.3m, 2024)</td><td>Patient reach actual vs. target</td></tr>
+              <tr><td>Target impacts (8M patients, 50 outlets, 30 centres)</td><td>GHG emissions (all scopes)</td></tr>
+              <tr><td>Business model description</td><td>Governance structure and board composition</td></tr>
+              <tr><td>Geographic focus (Bangladesh, expansion beyond Dhaka)</td><td>ABAC policy and compliance framework</td></tr>
+              <tr><td>—</td><td>Labour practices and staff welfare data</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="sub-section">
+      <div class="sub-section-title">5 — ISSB S1/S2 Readiness</div>
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <span class="pill pill-weak" style="font-size:0.85rem;padding:4px 14px;">EARLY</span>
+        <span style="font-size:0.8rem;color:var(--text-secondary);">No public evidence of any climate or sustainability-related financial disclosure. 2024 investment; early reporting stage.</span>
+      </div>
+      <div class="issb-grid">
+        <div class="issb-card"><div class="issb-pillar-name">Governance</div><div style="margin:0.4rem 0;"><span class="pill pill-weak">EARLY</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">No public evidence of sustainability governance or board-level climate oversight. No public evidence identified.</div></div>
+        <div class="issb-card"><div class="issb-pillar-name">Strategy</div><div style="margin:0.4rem 0;"><span class="pill pill-weak">EARLY</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">No climate scenario or risk/opportunity analysis identified. Healthcare access strategy does not address climate physical risk to supply chain.</div></div>
+        <div class="issb-card"><div class="issb-pillar-name">Risk Management</div><div style="margin:0.4rem 0;"><span class="pill pill-weak">EARLY</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">No public evidence of ESG or climate risk management processes. Sector compliance risk management assumed as sector standard but not evidenced.</div></div>
+        <div class="issb-card"><div class="issb-pillar-name">Metrics & Targets</div><div style="margin:0.4rem 0;"><span class="pill pill-weak">EARLY</span></div><div style="font-size:0.78rem;color:var(--text-secondary);">No GHG metrics, healthcare access KPIs, or sustainability targets in public disclosure. IFU investment case targets (8M patients) not yet backed by verified data.</div></div>
+      </div>
+    </div>
+
+    <!-- S6 -->
+    <div class="sub-section">
+      <div class="sub-section-title">6 — ESG Improvement Recommendation</div>
+      <div class="rec-block">
+        <h4 style="margin-bottom:0.5rem;color:var(--primary-red);">Priority Action: Governance Framework &amp; Anti-Counterfeiting Audit Trail</h4>
+        <p style="font-size:0.875rem;">Given the HIGH governance risk rating and the DKK 88.3m investment commitment, IFU should treat governance baseline establishment as a near-term covenant priority for AKPL. Specifically: (1) IFU should require AKPL to document and publish a formal anti-bribery and corruption policy consistent with the Bangladesh Anti-Corruption Commission requirements and OECD Anti-Bribery Convention principles; (2) introduce a medicine quality audit trail demonstrating counterfeit drug controls at each supply chain node, consistent with WHO Good Distribution Practice standards; and (3) establish a patient safety incident reporting mechanism. IFU should also introduce its minimum ESG data template as a reporting covenant at the first annual portfolio review, capturing patient reach KPIs against the 8 million target — these metrics are both the company's primary impact claim and IFU's most direct tool for monitoring investment performance against the stated impact thesis.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══ PORTFOLIO SYNTHESIS ══ -->
+<section class="section portfolio-synthesis" id="synthesis">
+  <hr class="section-divider">
+  <h2>Portfolio Synthesis</h2>
+  <h4 style="margin-top:1.5rem;margin-bottom:1rem;">Part A — Common ESG Gaps Across IFU Portfolio</h4>
+
+  <div class="grid-2" style="margin-bottom:1.5rem;">
+    <div class="card">
+      <h3 style="margin-bottom:0.8rem;">Disclosure Architecture &amp; Comparability</h3>
+      <p style="font-size:0.875rem;">The most significant cross-portfolio finding is a structural disclosure asymmetry that makes portfolio-level ESG aggregation currently impossible. CleanMax — the portfolio's largest by disclosed IFU investment (DKK 222.36m) — publishes a 413-page annual report with full Scope 1–3 GHG data and a Sustainability Committee. AKS Pharmacies — the second-largest disclosed investment at DKK 88.3m — has no public ESG disclosure at all. Arohan has published a structured second-year ESG report; ProNuvo has a sustainability webpage. This four-order variation in disclosure maturity reflects the absence of a systematic IFU portfolio ESG data collection protocol as a contractual obligation. Without minimum common metrics mandated at investment, IFU's portfolio impact narrative rests on the disclosure choices of individual investees rather than a comparable monitoring framework.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:0.8rem;">GHG Emissions Measurement Gap</h3>
+      <p style="font-size:0.875rem;">Scope 1–3 emissions measurement remains absent or materially incomplete across three of four portfolio companies. CleanMax has disclosed a full Scope 1–3 inventory (total 34,726 tCO₂e FY2025) and achieved Scope 1 & 2 carbon neutrality — a genuine portfolio best practice. Arohan has disclosed Scope 2 for its HQ only (55.44 tCO₂e), with branch-level emissions unmeasured. AKS Pharmacies and ProNuvo have no public GHG data. This gap is material for IFU's own SFDR obligations: Principal Adverse Impact (PAI) indicators under SFDR Article 4 require investee-level GHG intensity data. IFU's ability to fulfil SFDR PAI Indicator 1 (GHG emissions), Indicator 2 (carbon footprint), and Indicator 3 (GHG intensity) with credible primary data is directly constrained by current investee disclosure levels.</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:1.5rem;">
+    <div class="card">
+      <h3 style="margin-bottom:0.8rem;">Climate Readiness &amp; ISSB Gap</h3>
+      <p style="font-size:0.875rem;">ISSB S2 readiness is assessed EARLY or PARTIAL across all four companies. No company has published formal climate scenario analysis. No company has a board-level climate oversight structure consistent with ISSB S2's Governance pillar requirements. Climate physical risk is material for all four companies in different dimensions — India grid and solar yield for CleanMax; rainfall and temperature variability for ProNuvo's Costa Rican operations; climate-driven disease burden shifts for AKS in Bangladesh; and climate vulnerability of Arohan's rural borrowers in Bihar, Jharkhand, and Odisha — yet none have addressed these risks analytically in public disclosure. As European DFIs converge toward ISSB-consistent reporting expectations, this portfolio-wide gap will become progressively harder to manage at IFU's fund level without active investee engagement.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:0.8rem;">Social KPI Fragmentation &amp; Missing Targets</h3>
+      <p style="font-size:0.875rem;">Social risk is the most consistently material ESG dimension across the portfolio — HIGH for Arohan (responsible lending, over-indebtedness) and MEDIUM for all others — yet the social metrics used are non-comparable and none are outcome-oriented. Arohan discloses borrower count and CPP certification score; ProNuvo discloses no social KPIs; CleanMax references community cookstove reach; AKS discloses only its IFU-published patient target. No company has published a quantitative sustainability target beyond CleanMax's 2032 net-zero commitment. The absence of targets prevents trajectory assessment and limits IFU's ability to demonstrate additionality to DFI peers, LP stakeholders, and SFDR counterparties. A common social KPI taxonomy — adapted to each sector — is a precondition for portfolio-level impact synthesis.</p>
+    </div>
+  </div>
+
+  <div style="overflow-x:auto;border-radius:var(--card-radius);border:1px solid var(--warm-grey);box-shadow:var(--shadow);margin-bottom:1.5rem;">
+    <table>
+      <thead>
+        <tr>
+          <th>ESG Gap Category</th>
+          <th>CleanMax</th>
+          <th>ProNuvo</th>
+          <th>Arohan</th>
+          <th>AKS Pharmacies</th>
+          <th>Portfolio Severity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Scope 1 & 2 GHG disclosure</strong></td><td class="risk-low">COMPLETE</td><td class="risk-high">ABSENT</td><td class="risk-medium">HQ ONLY</td><td class="risk-high">ABSENT</td><td class="risk-high">HIGH</td></tr>
+        <tr><td><strong>Scope 3 GHG disclosure</strong></td><td class="risk-medium">PARTIAL</td><td class="risk-high">ABSENT</td><td class="risk-high">ABSENT</td><td class="risk-high">ABSENT</td><td class="risk-high">HIGH</td></tr>
+        <tr><td><strong>ISSB S2 climate scenario analysis</strong></td><td class="risk-high">ABSENT</td><td class="risk-high">ABSENT</td><td class="risk-high">ABSENT</td><td class="risk-high">ABSENT</td><td class="risk-high">CRITICAL</td></tr>
+        <tr><td><strong>Quantitative sustainability targets</strong></td><td class="risk-medium">PARTIAL</td><td class="risk-high">ABSENT</td><td class="risk-high">ABSENT</td><td class="risk-high">ABSENT</td><td class="risk-high">HIGH</td></tr>
+        <tr><td><strong>Social outcome KPIs (not just operational)</strong></td><td class="risk-medium">PARTIAL</td><td class="risk-high">ABSENT</td><td class="risk-medium">PARTIAL</td><td class="risk-high">ABSENT</td><td class="risk-high">HIGH</td></tr>
+        <tr><td><strong>Governance transparency</strong></td><td class="risk-medium">PARTIAL</td><td class="risk-medium">PARTIAL</td><td class="risk-medium">PARTIAL</td><td class="risk-high">ABSENT</td><td class="risk-medium">MEDIUM</td></tr>
+        <tr><td><strong>Third-party ESG assurance</strong></td><td class="risk-medium">PARTIAL</td><td class="risk-high">ABSENT</td><td class="risk-medium">PARTIAL</td><td class="risk-high">ABSENT</td><td class="risk-high">HIGH</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ══ REPORTING INFRASTRUCTURE ══ -->
+<section class="section report-infrastructure" id="infra">
+  <hr class="section-divider">
+  <h2>Recommended IFU Reporting Infrastructure</h2>
+  <h4 style="margin-top:1.5rem;margin-bottom:1rem;">Part B — Proposed Portfolio ESG Architecture</h4>
+
+  <p style="margin-bottom:1.5rem;">The following proposals are designed to enable IFU to collect comparable ESG data across a heterogeneous portfolio, fulfil SFDR and DFI peer reporting obligations, and provide portfolio companies with proportionate, staged support toward international disclosure standards. Structured across three implementation tiers.</p>
+
+  <div class="tier-items">
+    <div class="tier-row">
+      <div class="tier-label tier-immediate">Immediate<br><span style="font-size:0.62rem;font-weight:400;">0–6 months</span></div>
+      <div class="tier-content"><strong>Deploy IFU Minimum ESG Data Template as reporting covenant.</strong> A one-page annual template capturing: (a) Scope 1 and 2 GHG emissions (estimated acceptable in Year 1); (b) headcount and gender split; (c) management-identified top-three material ESG risks; (d) ESG incidents and grievances in-period; (e) sector-specific primary KPI (MWh generated / patients reached / borrowers served / tonnes waste upcycled). To be incorporated into all new investment agreements and introduced as a portfolio monitoring covenant for existing investments at the next annual review cycle.</div>
+    </div>
+    <div class="tier-row" style="margin-top:0.5rem;">
+      <div class="tier-label tier-immediate">Immediate<br><span style="font-size:0.62rem;font-weight:400;">0–6 months</span></div>
+      <div class="tier-content"><strong>Establish social risk triage protocol for HIGH-rated companies.</strong> AKS Pharmacies (HIGH governance, MEDIUM social) and Arohan (HIGH social) require structured engagement above the standard monitoring cadence. Protocol should include: (1) governance diagnostics exercise for AKS as precondition for first covenant review; (2) annual CPP monitoring confirmation for Arohan; (3) IFU portfolio officer designation as point of contact for ESG steering at both investees. Escalation pathway to IFU Investment Committee for any deterioration in social or governance risk rating.</div>
+    </div>
+    <div class="tier-row" style="margin-top:0.5rem;">
+      <div class="tier-label tier-12m">12 Months</div>
+      <div class="tier-content"><strong>Publish IFU Portfolio KPI Taxonomy (see table below).</strong> Define and publish a common portfolio ESG KPI framework across four dimensions — Climate & Environment, Social Impact, Governance Integrity, Sector-Specific Impact — with defined calculation methodology, data source requirement, and reporting frequency for each metric. Critically, the taxonomy must be sector-adapted: a GHG intensity metric of tCO₂e/MWh applies to CleanMax but not to Arohan, where the sector-specific equivalent is tCO₂e/loan disbursed. Taxonomy publication creates a public accountability reference and supports LP and SFDR counterparty reporting.</div>
+    </div>
+    <div class="tier-row" style="margin-top:0.5rem;">
+      <div class="tier-label tier-12m">12 Months</div>
+      <div class="tier-content"><strong>Commission ISSB S2 readiness roadmaps for each portfolio company.</strong> Drawing on IFRS Foundation capacity-building materials for emerging market entities, develop a 24-month ISSB readiness roadmap per investee with staged milestones: Governance first (board sustainability oversight), then Strategy (climate risk identification and scenario framing), then Metrics & Targets (GHG inventory + target). IFU's portfolio support function or an appointed ESG advisory partner should facilitate. CleanMax is closest to ISSB PARTIAL/ADVANCED and should be the first pilot.</div>
+    </div>
+    <div class="tier-row" style="margin-top:0.5rem;">
+      <div class="tier-label tier-24m">24 Months</div>
+      <div class="tier-content"><strong>Portfolio GHG aggregation model and SFDR PAI reporting.</strong> Once investee-level Scope 1 and 2 data is available from all four companies — including full branch-level data for Arohan — build IFU's portfolio-level GHG aggregation enabling SFDR Article 4 PAI Indicators 1, 2, and 3 disclosure. Simultaneously, initiate an automated data flow from the annual ESG template into IFU's portfolio monitoring system, reducing manual aggregation burden and enabling in-period risk flag monitoring.</div>
+    </div>
+    <div class="tier-row" style="margin-top:0.5rem;">
+      <div class="tier-label tier-24m">24 Months</div>
+      <div class="tier-content"><strong>ESG portfolio monitoring dashboard (internal tool).</strong> Implement an internal dashboard enabling IFU investment managers to track each company against: data collection status; risk rating trajectory (E/S/G); ISSB readiness milestone progress; primary sector KPI performance vs. baseline; GHG intensity trend. Dashboard logic should flag companies with deteriorating risk ratings or missed reporting milestones for Investment Committee escalation. Compatible with IFU's existing EDFI HIPSO reporting obligations.</div>
+    </div>
+  </div>
+
+  <!-- KPI Taxonomy Table -->
+  <h3 style="margin-bottom:1rem;">Proposed IFU Portfolio KPI Taxonomy — Minimum Viable Framework</h3>
+  <div style="overflow-x:auto;border-radius:var(--card-radius);border:1px solid var(--warm-grey);box-shadow:var(--shadow);margin-bottom:1.5rem;">
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>KPI</th>
+          <th>Unit / Frequency</th>
+          <th>Applicable Companies</th>
+          <th>Framework Reference</th>
+          <th>Implementation Tier</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td rowspan="3"><strong>Climate &amp; Environment</strong></td><td>Scope 1 &amp; 2 GHG emissions</td><td>tCO₂e / annual</td><td>All</td><td>GHG Protocol; GRI 305-1/2</td><td><span class="pill pill-partial">12 months</span></td></tr>
+        <tr><td>GHG intensity (per revenue or sector unit)</td><td>tCO₂e / MWh or unit</td><td>All</td><td>ISSB S2; GRI 305-4</td><td><span class="pill pill-partial">12 months</span></td></tr>
+        <tr><td>Scope 3 material categories</td><td>tCO₂e / annual</td><td>CleanMax, AKS, ProNuvo</td><td>GHG Protocol; GRI 305-3</td><td><span class="pill pill-weak">24 months</span></td></tr>
+        <tr><td rowspan="4"><strong>Social Impact</strong></td><td>Direct beneficiaries / customers reached</td><td>Persons / annual</td><td>Arohan, AKS, ProNuvo</td><td>IRIS+; HIPSO</td><td><span class="pill pill-strong">Immediate</span></td></tr>
+        <tr><td>% women beneficiaries or employees</td><td>% / annual</td><td>All</td><td>GRI 405; IRIS+</td><td><span class="pill pill-strong">Immediate</span></td></tr>
+        <tr><td>Jobs created / maintained (FTE)</td><td>FTE / annual</td><td>All</td><td>HIPSO; IFC PS2</td><td><span class="pill pill-strong">Immediate</span></td></tr>
+        <tr><td>OHS — Lost Time Injury frequency rate</td><td>Per 1,000 FTE / annual</td><td>CleanMax, ProNuvo</td><td>GRI 403; IFC PS2</td><td><span class="pill pill-partial">12 months</span></td></tr>
+        <tr><td rowspan="3"><strong>Governance</strong></td><td>Board sustainability oversight (committee in place)</td><td>Yes/No / annual</td><td>All</td><td>ISSB S1; GRI 2</td><td><span class="pill pill-strong">Immediate</span></td></tr>
+        <tr><td>Grievance mechanism — cases received and resolved</td><td>Count / % / annual</td><td>All</td><td>IFC PS1; GRI 2-25</td><td><span class="pill pill-partial">12 months</span></td></tr>
+        <tr><td>ABAC policy in place and published</td><td>Yes/No / annual</td><td>All</td><td>GRI 205; OECD Anti-Bribery</td><td><span class="pill pill-strong">Immediate</span></td></tr>
+        <tr><td rowspan="4"><strong>Sector-Specific</strong></td><td>Renewable energy generated (MWh) and CO₂ avoided</td><td>MWh; tCO₂e / annual</td><td>CleanMax</td><td>SASB IF-EU; GRI 305-5</td><td><span class="pill pill-strong">Immediate</span></td></tr>
+        <tr><td>Client protection — CPP audit score</td><td>Score / annual</td><td>Arohan</td><td>Cerise+SPTF; Smart Campaign</td><td><span class="pill pill-strong">Immediate</span></td></tr>
+        <tr><td>Patients reached and medicine quality pass rate</td><td>Count; % / annual</td><td>AKS Pharmacies</td><td>WHO GDP; SDG 3</td><td><span class="pill pill-partial">12 months</span></td></tr>
+        <tr><td>Organic waste upcycled (tonnes) and protein produced</td><td>Tonnes / annual</td><td>ProNuvo</td><td>GRI 306; LCA ISO 14044</td><td><span class="pill pill-partial">12 months</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-block">
+    <p style="font-size:0.875rem;"><strong>Implementation note:</strong> ISSB's IFRS Foundation explicitly acknowledges proportionality for smaller entities in emerging markets. IFU should position Year 1 (2026) as a data collection baseline exercise with no assurance requirement, Year 2 as structured reporting against the minimum template, and Year 3 as the target for board-level governance integration and climate scenario documentation. Full ISSB S1/S2 alignment for all four companies within a five-year portfolio support horizon is a realistic and defensible institutional target given current starting points.</p>
+  </div>
+</section>
+
+
+<!-- ══ DISCLAIMER ══ -->
+<section class="section" style="border-top:2px solid var(--soft-grey);padding-top:2rem;margin-top:3rem;">
+  <div class="disclaimer-block" style="font-size:0.8rem;">
+    <strong>DISCLAIMER AND ANALYTICAL LIMITATIONS</strong><br><br>
+    This report has been prepared for internal review purposes and is intended for authorised IFU recipients only. All ESG assessments, risk ratings, SDG scores, data availability scores, and ISSB readiness ratings are based exclusively on information available in the public domain as at June 2026, supplemented by the IFU Annual Report 2024 and company sustainability reports where publicly available. Where company-specific ESG disclosure is absent or limited, assessments reflect sector benchmarks, peer comparisons, and analyst judgment, and are explicitly identified as indicative throughout.<br><br>
+    Primary sources used: (1) CleanMax Annual Report FY2024–25 (Clean Max Enviro Energy Solutions Limited); (2) Arohan Financial Services ESG Report FY2025; (3) ProNuvo Sustainability webpage (pronuvo.com); (4) IFU Annual Report 2024. These documents are referenced for analytical context only. This report does not constitute investment advice, a recommendation, or a complete assessment of any company's ESG performance.<br><br>
+    GHG data for CleanMax is sourced from the company's own Annual Report and has not been independently verified by the analyst. Arohan GHG data covers HQ and Central Hub only as explicitly stated in Arohan's ESG Report FY25. No GHG data has been identified for ProNuvo or AKS Pharmacies.<br><br>
+    Framework references (ISSB S1/S2, GHG Protocol, GRI, IFC Performance Standards, Cerise+SPTF, SFDR, WHO GDP) are cited for analytical context. This report does not constitute a formal assurance, verification, or compliance assessment against any standard. IFU investment amounts are sourced from publicly disclosed figures in the IFU Annual Report 2024; where stated as "undisclosed," no internal IFU data has been assumed.
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--soft-grey);">
+    <div style="font-size:0.78rem;color:var(--text-secondary);">
+      <strong style="color:var(--text-primary);">Impact Fund Denmark (IFU)</strong><br>
+      IFU Portfolio ESG Snapshot — A Framework for Comparable Impact Measurement<br>
+      Report date: June 2026 · Internal review document · Four portfolio companies assessed
+    </div>
+    <div style="font-size:0.78rem;color:var(--text-secondary);text-align:right;">
+      <span class="tag-accent">CONFIDENTIAL</span><br>
+      <span style="margin-top:0.3rem;display:block;">Not for external distribution</span>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-wrap -->
+
+<script>
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.pageYOffset - 60;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+  });
+});
+
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+function updateNav() {
+  let current = '';
+  sections.forEach(s => { if (window.pageYOffset >= s.offsetTop - 80) current = s.getAttribute('id'); });
+  navLinks.forEach(l => {
+    l.style.borderBottomColor = 'transparent';
+    l.style.color = 'rgba(255,255,255,0.65)';
+    if (l.getAttribute('href') === '#' + current) { l.style.borderBottomColor = '#C4413A'; l.style.color = '#fff'; }
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+</script>
+</body>
+</html>
